@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Question {{ current }}</title>
+</head>
+<body>
+    <h2>Question {{ current }} of {{ total }}</h2>
+    <hr>
+
+    <h3>{{ question.question }}</h3>
+
+    <form method="POST" action="/answer">
+        {% for label, text in question.options %}
+            <label>
+                <input type="radio" name="selected" value="{{ label }}" required>
+                {{ label }}. {{ text }}
+            </label><br><br>
+        {% endfor %}
+
+        <button type="submit">Submit Answer</button>
+    </form>
+</body>
+</html>
